@@ -1,0 +1,6 @@
+@FeedBackend_HostAddress = http://localhost:5113
+
+GET {{FeedBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
