@@ -10,10 +10,9 @@ namespace FeedBackend.Controller
 {
     [ApiController]
     [Route("Home")]
-    public class HomeController(FeedDbContext context, ITokenIdAuth tokenAuth) : ControllerBase
+    public class HomeController(FeedDbContext context) : ControllerBase
     {
         private readonly FeedDbContext _context = context;
-        private readonly ITokenIdAuth _tokenAuth = tokenAuth;
         [HttpGet("SearchUser")]
         [Authorize]
         public async Task<IActionResult> SearchQuery([FromQuery]string query="")
@@ -55,9 +54,9 @@ namespace FeedBackend.Controller
 
             try
             {
-            
-            int userId = _tokenAuth.AuthorizeIdToken(User).Result;
-            _context.Feeds.Add(new Feed {Description = Description, UserId = userId  });
+
+                int userId = User.GetUserId();
+                _context.Feeds.Add(new Feed {Description = Description, UserId = userId  });
              await _context.SaveChangesAsync();
             return Ok(new {message = "Posting the feed has been successful" });
             }

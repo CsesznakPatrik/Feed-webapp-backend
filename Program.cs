@@ -21,7 +21,7 @@ builder.Services.AddScoped<IEmailValidator, EmailValidator>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
-builder.Services.AddScoped<ITokenIdAuth, TokenIdAuth>();
+
 
 builder.Services.AddDbContext<FeedDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))

@@ -7,9 +7,8 @@ namespace FeedBackend.Controller
 {
     [ApiController]
     [Route("User")]
-    public class ProfileController(ITokenIdAuth tokenAuth, FeedDbContext context):ControllerBase
+    public class ProfileController( FeedDbContext context):ControllerBase
     {
-        private readonly ITokenIdAuth _tokenAuth = tokenAuth;
         private readonly FeedDbContext _context = context;
 
         [HttpGet("MyUser")]
@@ -19,7 +18,7 @@ namespace FeedBackend.Controller
             try
             {
                 //authorize user id from the token
-                int id = _tokenAuth.AuthorizeIdToken(User).Result;
+                int id = User.GetUserId();
 
                 //get the users feeds
                 var feeds = await _context.Users.Where(u => u.Id == id).SelectMany(f => f.Feeds).Select(f => new { f.User.Username, f.Description, f.CreatedAt }).ToListAsync();
